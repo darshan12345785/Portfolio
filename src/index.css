@@ -1,0 +1,424 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Orbitron", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-cyber-bg: #050508;
+  --color-cyber-surface: #0a0a12;
+  --color-cyber-panel: #0f0f1a;
+  --color-cyber-border: #1a1a2e;
+  --color-neon-cyan: #00f0ff;
+  --color-neon-cyan-dim: #00b8c4;
+  --color-neon-magenta: #ff00aa;
+  --color-neon-purple: #8b5cf6;
+  --color-text-primary: #e8f4f8;
+  --color-text-muted: #6b7f8a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-cyber-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-neon-cyan) 35%, transparent);
+  color: var(--color-text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cyber-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neon-cyan-dim);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neon-cyan);
+}
+
+.glow-cyan {
+  text-shadow:
+    0 0 10px color-mix(in srgb, var(--color-neon-cyan) 80%, transparent),
+    0 0 30px color-mix(in srgb, var(--color-neon-cyan) 40%, transparent);
+}
+
+.glow-box {
+  box-shadow:
+    0 0 20px color-mix(in srgb, var(--color-neon-cyan) 15%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--color-neon-cyan) 5%, transparent);
+}
+
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    color-mix(in srgb, var(--color-neon-cyan) 3%, transparent) 2px,
+    color-mix(in srgb, var(--color-neon-cyan) 3%, transparent) 4px
+  );
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--color-neon-cyan) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-neon-cyan) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+}
+
+.horizon-grid {
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--color-neon-cyan) 4%, transparent) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 79px,
+      color-mix(in srgb, var(--color-neon-cyan) 15%, transparent) 79px,
+      color-mix(in srgb, var(--color-neon-cyan) 15%, transparent) 80px
+    );
+  background-size: 100% 100%, 80px 100%;
+  mask-image: linear-gradient(to bottom, transparent 30%, black 70%);
+  animation: horizon-drift 20s linear infinite;
+}
+
+@keyframes horizon-drift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 80px 0;
+  }
+}
+
+.start-btn-glow {
+  box-shadow:
+    0 0 20px color-mix(in srgb, var(--color-neon-cyan) 40%, transparent),
+    inset 0 0 14px color-mix(in srgb, var(--color-neon-cyan) 10%, transparent);
+  transition: box-shadow 0.3s ease;
+}
+
+.start-btn-ring {
+  border: 1px solid color-mix(in srgb, var(--color-neon-cyan) 35%, transparent);
+  transition: border-color 0.3s ease;
+}
+
+.start-btn-shine-bar {
+  left: -40%;
+  transition: transform 0.6s ease;
+}
+
+.start-btn:hover .start-btn-shine-bar {
+  transform: translateX(280%);
+}
+
+.group:hover .start-btn-bg {
+  background: color-mix(in srgb, var(--color-neon-cyan) 20%, transparent);
+}
+
+.group:hover .start-btn-glow {
+  box-shadow:
+    0 0 32px color-mix(in srgb, var(--color-neon-cyan) 55%, transparent),
+    0 0 64px color-mix(in srgb, var(--color-neon-cyan) 20%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--color-neon-cyan) 14%, transparent);
+}
+
+.group:hover .start-btn-ring {
+  border-color: color-mix(in srgb, var(--color-neon-cyan) 60%, transparent);
+}
+
+.chapter-vignette {
+  background: radial-gradient(
+    ellipse 80% 70% at center,
+    color-mix(in srgb, var(--color-cyber-bg) 50%, transparent) 0%,
+    color-mix(in srgb, var(--color-cyber-bg) 92%, transparent) 100%
+  );
+}
+
+.chapter-glow {
+  text-shadow:
+    0 0 20px color-mix(in srgb, var(--color-neon-cyan) 50%, transparent),
+    0 0 40px color-mix(in srgb, var(--color-neon-cyan) 20%, transparent);
+}
+
+.chapter-overlay {
+  contain: strict;
+}
+
+#camera-rig {
+  transform: translateZ(0);
+}
+
+.level-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--color-neon-cyan);
+  opacity: 0.5;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.level-card:hover .level-corner {
+  opacity: 1;
+}
+
+.level-corner-tl {
+  top: 6px;
+  left: 6px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.level-corner-tr {
+  top: 6px;
+  right: 6px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+
+.level-corner-bl {
+  bottom: 6px;
+  left: 6px;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
+
+.level-corner-br {
+  bottom: 6px;
+  right: 6px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+.hero-particle {
+  opacity: 0.35;
+  box-shadow: 0 0 6px var(--color-neon-cyan);
+  animation: hero-particle-float ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes hero-particle-float {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translateY(-18px);
+  }
+}
+
+.hero-orb-cyan {
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--color-neon-cyan) 12%, transparent) 0%,
+    transparent 70%
+  );
+  animation: hero-orb-pulse 6s ease-in-out infinite;
+}
+
+.hero-orb-purple {
+  background: color-mix(in srgb, var(--color-neon-purple) 10%, transparent);
+  animation: hero-orb-drift 10s ease-in-out infinite;
+}
+
+.hero-orb-cyan-sm {
+  background: color-mix(in srgb, var(--color-neon-cyan) 8%, transparent);
+  animation: hero-orb-drift-alt 8s ease-in-out infinite;
+}
+
+@keyframes hero-orb-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateX(-50%) scale(1.04);
+  }
+}
+
+@keyframes hero-orb-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(40px, -20px);
+  }
+}
+
+@keyframes hero-orb-drift-alt {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-30px, 30px);
+  }
+}
+
+/* Cinematic Game Buttons */
+.game-btn, .game-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--color-neon-cyan) 30%, transparent);
+  background: color-mix(in srgb, var(--color-neon-cyan) 5%, transparent);
+  color: var(--color-neon-cyan);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.game-btn-label {
+  position: relative;
+  z-index: 10;
+}
+
+.game-btn::before, .game-btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-neon-cyan);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 1;
+}
+
+.game-btn:hover, .game-btn-primary:hover {
+  color: var(--color-cyber-bg);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color-neon-cyan) 40%, transparent);
+  border-color: var(--color-neon-cyan);
+}
+
+.game-btn:hover::before, .game-btn-primary:hover::before {
+  opacity: 1;
+}
+
+.game-btn-primary {
+  background: color-mix(in srgb, var(--color-neon-cyan) 15%, transparent);
+  border-color: var(--color-neon-cyan);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-neon-cyan) 20%, transparent);
+}
+
+/* Cinematic Text Utilities */
+.glow-text {
+  text-shadow: 0 0 10px color-mix(in srgb, var(--color-neon-cyan) 80%, transparent);
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+.glitch-text:hover {
+  animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+}
+
+/* ── Mission Intel Panel ── */
+.mission-card-trigger .level-card > div:first-child {
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.mission-card-trigger:hover .level-card > div:first-child {
+  border-color: color-mix(in srgb, var(--color-neon-cyan) 50%, transparent);
+  box-shadow:
+    0 0 24px color-mix(in srgb, var(--color-neon-cyan) 12%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--color-neon-cyan) 4%, transparent);
+}
+
+.mission-scan-line {
+  box-shadow: 0 0 12px var(--color-neon-cyan), 0 0 24px color-mix(in srgb, var(--color-neon-cyan) 40%, transparent);
+}
+
+.mission-panel {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neon-cyan-dim) var(--color-cyber-bg);
+}
+
+.mission-panel::-webkit-scrollbar {
+  width: 4px;
+}
+
+.mission-panel::-webkit-scrollbar-track {
+  background: var(--color-cyber-bg);
+}
+
+.mission-panel::-webkit-scrollbar-thumb {
+  background: var(--color-neon-cyan-dim);
+  border-radius: 2px;
+}
+
+@keyframes mission-border-pulse {
+  0%, 100% {
+    border-color: color-mix(in srgb, var(--color-neon-cyan) 25%, transparent);
+  }
+  50% {
+    border-color: color-mix(in srgb, var(--color-neon-cyan) 50%, transparent);
+  }
+}
+
+.mission-panel {
+  animation: mission-border-pulse 3s ease-in-out infinite;
+}
